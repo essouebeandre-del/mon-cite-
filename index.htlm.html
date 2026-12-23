@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#101827">
+
+<meta name="description" content="Site personnel d'André ESSOUEBE, étudiant en informatique à Brazzaville.">
+
+<title>André ESSOUEBE | Étudiant en informatique</title>
+
+<style>
+
+:root {
+
+ --bg:#0b1220;
+
+ --surface:#111c2e;
+
+ --surface2:#17243a;
+
+ --blue:#5595ff;
+
+ --green:#35d6a0;
+
+ --text:#f2f6ff;
+
+ --muted:#a6b4c9;
+
+ --border:#26364e;
+
+}
+
+* {box-sizing:border-box;scroll-behavior:smooth}
+
+body {
+
+ margin:0;background:var(--bg);color:var(--text);
+
+ font-family:Arial,Helvetica,sans-serif;line-height:1.7;
+
+}
+
+a {color:var(--blue);text-decoration:none}
+
+a:hover {color:var(--green)}
+
+header {
+
+ position:sticky;top:0;z-index:10;
+
+ background:#0b1220ed;border-bottom:1px solid var(--border);
+
+ backdrop-filter:blur(12px);
+
+}
+
+.navbar {
+
+ max-width:1150px;margin:auto;padding:13px 20px;
+
+ display:flex;justify-content:space-between;align-items:center;gap:15px;
+
+}
+
+.logo {font-size:20px;font-weight:800;color:white}
+
+.logo span {color:var(--blue)}
+
+.menu {display:flex;gap:20px;align-items:center}
+
+.menu a {color:var(--muted);font-size:14px;font-weight:bold}
+
+.menu-toggle {
+
+ display:none;background:var(--surface2);color:white;
+
+ border:1px solid var(--border);padding:8px 12px;border-radius:8px;
+
+}
+
+.container {max-width:1100px;margin:auto;padding:0 22px}
+
+.hero {
+
+ min-height:570px;display:flex;align-items:center;padding:70px 0;
+
+ background:radial-gradient(circle at 80% 20%,#1d3964 0,transparent 32%),
+
+ radial-gradient(circle at 10% 80%,#123b3a 0,transparent 30%);
+
+}
+
+.hero-content {
+
+ display:grid;grid-template-columns:1.5fr 1fr;
+
+ align-items:center;gap:50px;
+
+}
+
+.tag {
+
+ display:inline-block;background:#193251;color:#8bbaff;
+
+ border:1px solid #31517a;padding:7px 13px;
+
+ border-radius:30px;font-size:12px;font-weight:bold;
+
+}
+
+h1 {font-size:48px;line-height:1.2;margin:20px 0}
+
+h1 span {color:var(--blue)}
+
+.hero p {color:var(--muted);font-size:17px;max-width:600px}
+
+.hero-buttons {display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+
+.btn {
+
+ display:inline-block;padding:12px 19px;border-radius:9px;
+
+ font-weight:bold;background:var(--blue);color:white;
+
+ border:1px solid var(--blue);cursor:pointer;
+
+}
+
+.btn:hover {background:#3779e8;color:white}
+
+.btn-outline {background:transparent;border-color:var(--border);color:white}
+
+.profile-box {text-align:center}
+
+.profile {
+
+ width:230px;height:230px;border-radius:50%;
+
+ object-fit:cover;object-position:center;
+
+ border:5px solid #315b91;box-shadow:0 0 50px #3479d544;
+
+ background:var(--surface2);
+
+}
+
+.profile-caption {color:var(--muted);font-size:13px;margin-top:15px}
+
+section {padding:65px 0}
+
+.section-title {text-align:center;margin-bottom:35px}
+
+.section-title h2 {font-size:30px;margin:0 0 8px}
+
+.section-title p {color:var(--muted);margin:0}
+
+.about-grid {display:grid;grid-template-columns:1fr 1fr;gap:20px}
+
+.panel {
+
+ background:var(--surface);border:1px solid var(--border);
+
+ border-radius:15px;padding:23px;
+
+}
+
+.panel h3 {margin-top:0}
+
+.panel p {color:var(--muted)}
+
+table {width:100%;border-collapse:collapse}
+
+th,td {
+
+ padding:12px 10px;border-bottom:1px solid var(--border);
+
+ text-align:left;font-size:13px;
+
+}
+
+th {color:#8bbaff;background:var(--surface2)}
+
+caption {padding:12px;font-weight:bold;text-align:left}
+
+.skills {display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+
+.skill {
+
+ background:var(--surface);border:1px solid var(--border);
+
+ padding:18px;border-radius:12px;
+
+}
+
+.skill strong {display:block;margin-bottom:8px}
+
+.skill p {margin:0;color:var(--muted);font-size:13px}
+
+.skill-icon {font-size:25px;margin-bottom:8px}
+
+.interests {display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+
+.interest {
+
+ display:flex;gap:15px;background:var(--surface);
+
+ border:1px solid var(--border);border-radius:13px;padding:20px;
+
+}
+
+.interest-icon {font-size:27px}
+
+.interest h3 {margin:0 0 5px;font-size:17px}
+
+.interest p {margin:0;color:var(--muted);font-size:14px}
+
+.goals {max-width:750px;margin:auto}
+
+.goal {
+
+ display:flex;gap:15px;align-items:flex-start;padding:15px;
+
+ margin:10px 0;background:var(--surface);
+
+ border:1px solid var(--border);border-radius:12px;
+
+}
+
+.goal-number {
+
+ width:32px;height:32px;flex-shrink:0;display:grid;place-items:center;
+
+ border-radius:50%;background:#1d3e68;color:#9dc5ff;font-weight:bold;
+
+}
+
+.contact-grid {display:grid;grid-template-columns:1fr 1fr;gap:20px}
+
+.contact-item {margin:17px 0;color:var(--muted)}
+
+.contact-item strong {color:white;display:block}
+
+form label {display:block;margin:12px 0 5px;color:var(--muted);font-size:13px}
+
+input,textarea {
+
+ width:100%;background:#0b1526;color:white;
+
+ border:1px solid var(--border);border-radius:8px;
+
+ padding:12px;font:inherit;
+
+}
+
+textarea {resize:vertical}
+
+footer {
+
+ border-top:1px solid var(--border);padding:25px 15px;
+
+ text-align:center;color:var(--muted);font-size:13px;
+
+}
+
+@media(max-width:760px) {
+
+ .menu-toggle {display:block}
+
+ .menu {
+
+  display:none;position:absolute;top:58px;left:0;right:0;
+
+  padding:15px 20px;background:#101827;
+
+  border-bottom:1px solid var(--border);
+
+  flex-direction:column;align-items:flex-start;
+
+ }
+
+ .menu.open {display:flex}
+
+ .hero {min-height:auto;padding:55px 0}
+
+ .hero-content {grid-template-columns:1fr;text-align:center;gap:30px}
+
+ .hero p {margin:auto}
+
+ .hero-buttons {justify-content:center}
+
+ h1 {font-size:36px}
+
+ .profile {width:185px;height:185px}
+
+ .about-grid,.contact-grid {grid-template-columns:1fr}
+
+ .skills {grid-template-columns:1fr 1fr}
+
+ .interests {grid-template-columns:1fr}
+
+ section {padding:45px 0}
+
+ .section-title h2 {font-size:25px}
+
+}
+
+@media(max-width:420px) {
+
+ .skills {grid-template-columns:1fr}
+
+ .container {padding:0 15px}
+
+ h1 {font-size:31px}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+ <div class="navbar">
+
+  <a href="#accueil" class="logo">ANDRÉ<span>.</span></a>
+
+  <button class="menu-toggle" onclick="toggleMenu()">☰ Menu</button>
+
+  <nav class="menu" id="menu">
+
+   <a href="#accueil" onclick="closeMenu()">Accueil</a>
+
+   <a href="#parcours" onclick="closeMenu()">Mon parcours</a>
+
+   <a href="#competences" onclick="closeMenu()">Compétences</a>
+
+   <a href="#loisirs" onclick="closeMenu()">Loisirs</a>
+
+   <a href="#contact" onclick="closeMenu()">Contact</a>
+
+  </nav>
+
+ </div>
+
+</header>
+
+<main>
+
+<section class="hero" id="accueil">
+
+ <div class="container hero-content">
+
+  <div>
+
+   <span class="tag">BIENVENUE SUR MON SITE PERSONNEL</span>
+
+   <h1>Bonjour, je suis <span>ESSOUEBE André</span></h1>
+
+   <p>Étudiant en informatique à l'ESGAE, à Brazzaville.
+
+   Je m'intéresse au développement web, aux nouvelles technologies
+
+   et à la création de solutions numériques utiles.</p>
+
+   <div class="hero-buttons">
+
+    <a class="btn" href="#parcours">Découvrir mon parcours</a>
+
+    <a class="btn btn-outline" href="#contact">Me contacter</a>
+
+   </div>
+
+  </div>
+
+  <div class="profile-box">
+
+   <img class="profile"
+
+   src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDACAWGBwYFCAcGhwkIiAmMFA0MCwsMGJGSjpQdGZ6eHJmcG6AkLicgIiuim5woNqirr7EztDOfJri8uDI8LjKzsb/2wBDASIkJDAqMF40NF7GhHCExsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsb/wgARCADmAOYDASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAgMAAQQF/8QAFwEBAQEBAAAAAAAAAAAAAAAAAAECA//aAAwDAQACEAMQAAAByMs4XbshZqeZrMA9ON0ayG+Wosi0g6JYoGpgiC5Zm1Z9THoLPua9SSgbMzBLlZdDHGVLEhVJWzE9sZClmw8uzlpWhDNQqbWpFNVLncV86OPVi3HEK9x2zMcGdCuOSWCeZw1KtRjfoUBpwGa8XQxjdOPRinRXiyjGyXdS0tlAhoCudW1HTL3r0AWs1wQ5ZnsYXUhspFBq2wz7M+gxa87Mn1FY1ZqbadysSXACoWUENFlvz6OkupmEwpWdqWFlneImgjLppJ0DyOhltUQWzlrOTaAkXqDaw3NcB3PVZNqrAfR7gZKz0UCVCjIXWhphmwjLoGjRQtRtXBZlUCBDmgL07gruyXdyzSsB5Z3mPJ1U1z4yUu6skkJdOhV6BJszMkNWjLNPag7GxdXLV2qaJibXRdWkWayZ20W0LMkGVnYFDTRBoLslaWIDISMCN5dM0g7j4tesQhqbbp52mzXKqCWSi8zlmg1tMEuVnJRg2yyRYh6c+tmwokpwTGyy7UzSKKaMOr1zyK0pXXo5GxdeR+QXpz7itSTjnw5WawuqKrQaJkMiDHPzFcssJmslN59MpvAqiz7wsgHQq0RbdhcVpEIe3NoOdJKzkMqRgxKqVHrczJV2XJEa3K/j1uUqKGj64FOhK1rw2u1diOW6odWbMHM80hgwGpCSQJ2fTJRFSEASyhG5poGhdrc2nlbxbUmImB1jWJMvNoQBCsCVKOoYIsqFySr6GHo87YHnxclSd80UoIGLg+gtmKeXQqMdjfTNsiFhrtGAVKMqVdjYTEyHqYwHWsudPFrzGYqnWMYiocFywzhpQSItWkVFDAmqkuqaupJLltXIVchRSJu0yShikEBJUZIHskhapEqSXLHyTWAJLZJEkkJJF//EACQQAAICAQQCAwEBAQAAAAAAAAECABESAxAhMSAiEzJBBEIj/9oACAEBAAEFAghIAs/H7FcYHNuK3/zpm12JqZ7ZDb/XcHEdA0dNl1OLxY1VXCs14jhVbUBBrFjkauaZh9TcuKafdRBtgsC0chBZmIj96gEoiLfxrwqrCONfuaaXH5nEMHBb/om6mxDs5IRCSseAKICJkJdwUS1iKSznq5c1+9HkNG53Iml9tQRlxid6fB/DyFN+H23P2YU1EAOwgxMc8fjCxrxHxTMqi4tDpm4nQNMGF6i+gNR6EG1SzMjOTt1MoO9T130rojkGGa3YmobnRGoCPiuauwgOY1Fpl9kAKgwQ+NTqEWMFYYNNJWEqXt/R2vghpCA0KzqKalfIFoPXtOoWNofNRGOM+T2HE7FzXPI63eBqgbIFAw0xiwBvUT2F4/55n6PC6l76vIWsewxoKan9HakiWsxBipR3TVqcNARZHB3x5x5qdQbCUNtY8ilAFDVFrmLZi0HSrkJ8nFoYERo2lUK8aDcpqZbGDwY4iqjGF8o5NAbYAyhazWJzh2HEPe4ciDUWlxgRc6EIi7FpkJ3BzGU0EAmST5J80sUYJrjcVBhKSUhHxrF01mAy+EwIVmMHELQiXOTKG3vRRp8ZnxzAz44NOUx2aqbSWnXHyuZGZGaZYtOYTBB3vdLzY62MMMW/kJtQef6O/EaTTBRCUBDrF7qfv4vUuFgINlJ8Gj/Vvr+fmvALmEGN5gT5DC5MuVFSoXgji9kPP6xxnN3cDURTeBjcgt/0THGf0fa+IBZ2HMVAsyuXcAEBufhGJHIv0+2zL6h+NP7Q7GFo1F9LnTIn9HY6x25Y41M6lltqncH2jC1TsbAXsywGiute7mmYw1Scba/cuEc5gS9k76lwRuhzsV9v1RZHZjdldtJ7lEzVP/TAzECfVV4X+nsDi6ncx42AVZlew4EXgicmc2vqW67mp3ptHWppff5THUPEvMxyBB1r3lvW1VP1YO8jMhCfUdDZ+v8AIJhGyNcwAhUWlFlsBeWb3b81+5+bdTvyMXoSoaUX6w8gbI9xiwnyGA5LXsOIZrGyNiAV63XyBqDmVGraiYyEButl1IywKQl4xtWFidwC0PgDXgNmNReWMvhQN9QYmoFaYYxWaOSpJJ3Jva/XxRbXCU0ymQjcleGMoxaB21DUyMuWTBwMgYRR/WrYA0IR4qKEbhd1+z/eJ9ttbf8AdTjYQjYwTGdwjdRbbax9dq21PvFQY8zmaieu2n9ibOw5h4h2szKZAx9OhxekPbbWPttjBiI4Af8AZm8zedwrs3CeA5h8VfElA0wwliZCOhlc9TKDk6n3XpDTOQTvjy7W354HwGy9jVqXGcLNTUyl7p9n+3xrPjMJqZS4oLT444xfxM//xAAeEQACAgICAwAAAAAAAAAAAAABEBEwACACMSFAUP/aAAgBAwEBPwH2TUPgm6c7tKFcuM6qK4s1FB8qiwV5NUZBQwo0jUVDDrOA2wo1/8QAHhEAAgICAwEBAAAAAAAAAAAAAAECERAwEiAxIUD/2gAIAQIBAT8B6NYSOJxxHUyOGWR1SxyLwn9E9L60L3XYlZWI+6mjjsYmLd5vkiL3PF2Q2tUI+Iu9N0cllEiPumYvekiK0yIr9X//xAAoEAABBAIABgMBAAMBAAAAAAAAARARISAxAhIiQVFhMDJxkUCBocH/2gAIAQEABj8ClCFN6ObiU9YfmOlNLhTezp/j6dJEbRzal+VbNGjWPt9EEG/43qSUa9kbFZGWdE9uzemlN4Th07Orb7aTz6Nwvs5iUp4EZYJwnsSmm/ReHOXQg6obUCEshCE+SdK6z9RFWkI7OnGnfDX8NKXhKnMjrWCMn41skK8d25fBv4oPCkQXgmOz2XXssT/imhC8L+CRELUlkxTh8YLOj0UJbXrOnT9EXw1kShwt1IdKnMut4dVkoQVoR6ptqfZTqklEot48H6QeD/0vG1j/AEVxGySHnK2Qp1VUNfJaE0Twq1FV6NNWFqdy7PCFCNL2dxF29kG0PsU/trakKQ6lESD6mkaUaDqJEz3j3ZcbXNVPLJl4NyfWSk7PVeSvl4XRtoWsnQjbeeL+GmogVGnsSeDqQnGEL7Ojw9E8f8NQjSrqKT4LeOK0OlZTJfx+Fqb2dZ0pBGHpoIFacLx3dEsjQStHSmcPL20K8MrKr8JJTTKPey89KLOEcRIghWzlU/Ve8rypctk+WhW2yymmROzJ8+1JITG9no7IanyU6OkFfHtSNq+yZeyjlLKN4V/g1pW0p1WvhC4KyjPfwb32dC+JTX9NlltZStPbNGXBBWR0w5WvH2VgjxirIqbNH1UXiXbyvYl4w21kpr4epqopux1KU0Y+8o2hPCVZbc3l9MrWJGElfLeaCtst6LUVM//EACcQAQACAgICAwACAgMBAAAAAAEAESExQVEQYXGBkSChsdHB4fDx/9oACAEBAAE/Id/fUamRd+oZiiLMrUG/7hLv0lvGt34pfibvYWnyhiHgBaxyAa/UF5l76+ZYz15Mx4Ku2AFGIDn4MuDp4JQVvuDy79RcP5HTaZl7txBSeiHRIjrI5i/Sdsyma4gtDEF4kNl+sbukONKYVVAPlaFZSW7bgqOd5inGWPHd8sSacdT0RAea/Yq4/wCCPptxTkqoWKQEFlWIhgzuM/qymr4lVYRdCxr8JdtXL93wiQTZEcI2Ss4ldv5OLCqlPHE1PkhuNkXBVFeFLM1hmzDOFdeiWDwJZ7ou0s7UF2gndal6I25r3BOnERYnM71w4XJCBUPZHU6eB/JR8dw1YdJhwX3Ep08xausI7DxFhKXs2TjzyZh1cANEeoD5Jaj6mToxpeZzNjPcXqFQN5hQqbmYsHuPPeotAW8wJoWv6lHDs6hGB8SpYY/+dSkdOiVtDpOD3+SxofmXOQuOz58biYYnu/ynV90rZx0RZYLZV1b8EK8jg6iexq+pvfMGoHwOGD1zuEhnEA3ZjiGoGWK6DBbBplQOYh2Q1Sw6lumKqFxw9TO8En3WZ8ssQ4Ua9QZ8NvDjECOYWlQTxkQ+CWWBhgLP9oWUasZ6hr4ZpHj485XDRAb/ABBCiriMutIjo/8AjUQK/wDRlzE6ZzfSOZcaqiItUjHqBLrXlMri2FT6QCD9O4KrJrA+IHVURH1Slo8fEubxHSGj/cb/AFhFW+pghXrqVR/7MJcfh1No7ntT2ahDn7PybcMME2xxgiNkJnVLvvEo5yxmCYrAl7S+r/c6FeImdE1NzsgmGDBy8kddr3uNiEEK3bLg04xNIfKIA43xwywyvkYAKYcQFUOYGyBmOyGZVwdTNx+kSuYI5W9srqjmBS/zc9UCiWg+0vRyG5Wjibl23Mg2xWdPDYA5mmyCPeGgKHOjqUbLRCjJKE+dS9VZhrcVF7rqZR3KqeiWtblctu4Y3Xwy4baKslAYq1cSsyoUAy7nOGSKz4xHIdGp14Goth0w0yceLrJH932MdSu/uHVY9bmcAHuc1Razr06ltZDal52gFWzFyi9ZYCxNNXEX44EY01mfMOqlFpPZGrbHFQ5gVfuUvgzBt9Qsy29x2CEhUUUTNzUQ0D1mFxU/8Rva/WVmAu6jnlMGWAbGWZNImrJWxiUbt6qGHJC/9ljXJ+R3BCY8X3c9SfEADYP1K2xPU7x9w+FwJUx7mAYISo2MJzOPNjTPandT8ksTmLXtlhz/AIllXlLuF/ucwyR9QfBWrdS1T2epnFSppNfuKs+pQwuy4WMVeniWZVqKZr+AW1EbKdsulwfB9ktXR8I1V7c3EJun1MlDhD3a5ju/Lll/pMd5O4Z3eoOZVmPyXnmDZfh1NPvxOqDLBNTcr7VNpZURQ19lwG1Q4OY23Y5WddfkCpi1VbBOiY+6NCIqZZdTd4bO5zXXcyLmXQYA7OJeTp1K6v8AtMD8IzAGK8XW8EKeYcZgZFCHgUSzSLqovxhjN1HLMA5lU0+AqhbAPxkeQA0EVtAHDK1aqHKWB1xD9CF7NqmCp/rNYXEWzromt/5iHbtO/CsDuJFRvmU6iEQTLXqU9xiJKfRFyMTMNr8PsQHOx6I0Yosir8gcEoGY5QUH4Mu3xzG6CLrMpX/IdOpU1zx7jXDSTifsm8mYuIwHRLpVoEBh1a5JdjXgkGAFw2QHUbSOBg9xaeD95RtuKYbmVEdBjMXxLx47nFgwUxHSYw+/8y0b0yxbDLBvMs/KW8TJs2Qdmq3Dsyz+hOWAiaV+2Kq2coPV58kZf6wqv9eB4cnpzFi4iWfkpTagluLhu/Jkl0mv4garGPCzVC4Ie24PkTSAl9f/AAgm6JohBeUNSsSiPI1PiAGl++Iux/cWIOGJ3F/E7GvmBeizU1fEx8IEOVNT5cSgXh6lTTXhRruOQKJnEM/+EorSxsbmE3SKhXi69TACjl9zQJfNBxEwcVGWy3HmW7uZtqVDW4eBiorMU/8AZixX/czH3MqHCbmkutQsPhmdKelQoweyMabKhLXf3xCCKswMgWZIQwxCVphJdK25fOTcO/42fTEZDcV/1THT7OJdQ9b5lgE9kGuw7lwgVU1tnDKQaiKKD5gmt+2bv6EbhFGj5ZQw77f4cyXjHnLfhcCXC4b5f2GAIIsb9w8ZnCChqK1ING3FIBlliuogs3u2ZByzbqO5iYqipxC9nEdy8yuvJ2u2K4/U9Q/DKm7J7oiwjo+Zz8aDjewh8eGCGm4Jf4p2y95R3GHB3Lk8Ihp/fUSR8HcJdxGA54Bfp5nZs3/C5QvXhivUc1XkWHuGh9+BfzQ34RgvuDTf+Y98cXP7P9R2pxC+IuP/AIlTnyv9QVp+O4G/Di/4VS9w8UDs+LOZbZkhsn9vxdGuU/P0+Baxh+T+5aYcw5axbERbfKwTCqnwHE9z9ghtCXdjnECzuOxKmR6IeLK9Ex3AdDMNoR5P77iy1byVDNAD1Cx2v1AGrz7J7h9RvcZVm/hIa3v+K5PozaHivDXIUa7YPQh/ZV0+SdDfwSrwtplilN+5Ztn4lKqx8MIJ3Hq8BNpZuXoutv8ADMUxzMlpqYwrPf8AFWGMw87X14tq1FoG/ZC8AzcsUmOCLcaPOUjclDVPqJaD8+ApKzgH3B1X4ykNH8hVey5//9oADAMBAAIAAwAAABC5bK62FRtOB5L+36iax4rr1fra4ycDLayKagpdcTwz5/T9YJgAyczG45BttM6K6LZKEK4znhFOwyIbb6Vj06DX/GuQxDgrYtgIbJi8u+c6oY5+jA40BG/OdvJ55K9/HDSR9hgSPJBF+7WbgJkcwhec5TrDqQG0Nb0Ji8vAiCgayZM2O87TBbCSrRpoTzL5Of7tYwBKJeexpV19gpjfCDwFzxyDz78MB0ED/8QAHREBAAICAwEBAAAAAAAAAAAAAQARECAhMDFBUf/aAAgBAwEBPxDQacLLl4eobjsOpUMPMSsuxhCs3HzqvCqDxh86FwLOMtgKnOa2q2VOEuDqWp6npEsqCWKdgvmGWvmGGG3jCp0HSsgkWiNsBPdL15RlTBUEPJ46j5pwi8dRZWp4XcUz9N2HmqJUBr//xAAeEQEAAwADAQADAAAAAAAAAAABABARICExQTBRcf/aAAgBAgEBPxCmtiifZiOO4jF8ntnkW/KOMXVLCOvZmmjyvJuxIQE1PJqKfYZMNQWNHl5NjDvZA2IZfT2Ox5ezpiROq1G7T9477Ps0F7NnVizMAPKQYAeUPJYbNJ2pchxPOGx7nag/YuT2ZxPOX2nwZ/YZ8pIRo84BMg0ybjs+GTWJW00ecC3UGuTpgOxMvIcEDWCfaaBHuPKMOS+Q6OAV6ijr+EK7G3WyfZkSHNhbBaXj/8QAJxABAAICAgIBBAMBAQEAAAAAAQARITFBUWFxgRCRobHB0eHw8SD/2gAIAQEAAT8QKgZ6OYCdeKbdkov6AvP2hoBzxj0PEIeAjg8dS4rkGXKdMVPMAW0dlomBCqFLtv8A8lMKuV/E2IOUmHIlCC0OUptBfF/qCNJXWH7hkCMsK9v4OH8xpWA0/o8w1hExEHB/TCtdKfLx5lo9MMG3qjhPPmMUG2XCmGsoEp2rmUKm4pd/b3ESilFCjcA8oT9xgyi6i8msTnJDA1RTS+Gj3KhIJQeDqFI1ctfyyoURwZa8eoKHw4Li4CKntX+ZsWAuin4hg4ttV6ZuIhesXD40XG3O9149QMoAUAeS4lab4K/U4XrssOr8Sgtgr28f3AN06Vb9/wCpyA9pWIBVCCjK9x2qRlShfPTMxEpkDRXSHbEVLTtT7g9Itwjr/YNcSNqTEaSl+4UaNtMty0bhQAwF1SUZId/9qagbfD7R06SyCRIN2gv1Kjs8QjbQPKdTzcZ9wN/M1HTd9z6WcvdXR3Uuemyq+fpULY3PjH8wivELj7ThWO2LY1tHCRHQ2KmM+JfqWACz78nuHX1WJRDFgOTh7vzGXUBl6TT6tVs8sFkDJiY5eDljOALpLgsQ1VxKsWxQcV18T5lOEy2ESrta4MQcSKb2po8w8cAKMOdPmJ2bCwQC/it88/ePtA2e+YZ9GZQqzfUzbjF0MvD19MGXAZYgAlAI4OflimA9EwCGKg5CPNZI4Zc4HI6glQYZj09TS1VJsPEJ8kKd/EwNgKLv3AYArvFwhZxhOICdUEp8ytEjtl/qZETq/wDnM5cHDl/Ux4PLcUXeO47cva9/yjIYEE46P7i6Ew1xXUYYDNzGgO45tA2C4DenANazAWsgE+llvjs5OnuflIH6Zb+0AgOwt6vl5lldGCLbBXLxFmK+T9zhCK/4biIBcvTPlAsizye4mmuYQIy7c3xEmsMg8+YTI61zmUa8GW4FNxTR1LKfcIZogDi4GYDKXe2a+zx6gepHnh9wHUJZSvnqbkUdjEIF89iEtVg34jvV0DSVuPEnN/8AMPXWNL+ZR7ZmVSpQ1X0xH3RHPEzxFVwIQ33HA7PzErgzpT6iwM7L3LmXTQDdTNG6puNQlCgqC3rq3xBonK/vLWeAf1HgnAMx5YmRgrUAFeE3K2QRmlnx1+oQ4YMj7lLK1uufJFzAZo45X/YhbkBwPwRnVmjJUQLJeVnEuL3cKlWqjeT4S2KwsFiaYhcZmAiIuJQVtLXcUBVoIys5QPUsKwbpeO8y3JKqnXQ7jXlXcVaXFpwwKazD3ARyBBvcYsc1j7xDhftHo/5KUDbohOjAfOyxrDZ5a9dSwPk2/uSkonPFXi/1GtTQNeCu6uBCL9KxhYmTWnyRO5WU5HB/yFMm05eYkWtA4eEVTsuj7EoU5C35/wDICxcsBqip9yFX7xlkFsocECp8ArUVbw9TNlXS+sMuyHS67mllpG9ISADgt28QYQIjnP8AzANUtL+8sdVeLmwqxfk+JWLKeHyIG4Bm/X5jUV22ss7igpRyRAJBobIYIG7f9D+ooJpPQ1fMyvbUaOpqYJ4qpZ+GNUTHMvS2XOMPxFVGOrl+2KwP/ncJ0D2p/UWNfYEycYIUGiLs18wwyrkSai7db7MQgBaO257UHuWEBvM8MR5bqrsgCUgNjBHQGXSjwxtIwxRVQF+7mEEqg84uvxBSZHYjkjXRYErfmE5hyI++yIAbF4Uvwx1YTgLYB2dKcPmHw7fvzDcsPGPuQJVs96ubHFvwNQAG75E5gAN/EQL5YvBLEi2BdWzbu6svvxEpvYCCh6j0wY0Z5ltaJdIIiWjbzPDPqA90irXH6iTGY3GwlRWOKO0h0O/MU0+YCyotbxcVFSh3KK1ePUpPCUVdwSERNJEqMPgMeE0KlH+ZdBuYbIfVXC8sVWz/AFC5RXi8sytg8ygOhF5R8RqF9gWRpUWYwy5La7TB92LQcBsxj+38SlBbqz9EQJsgFeYDZXCi/L+P3AwXyNq89EopbmAB+8wHUmHZ/wAjBBSEM1XZDu5pGEBVov5Iv0vFX5pMJdMlA+8FZyE1VYjzAFB2+Sv+xO53ZyRaRyMlIehbppR8upUnA4urUMJRqM/7VwW6B4gx4+M5iJhrV4+9QaHWlf16gwCr+JdUhcJR/wB7mAIDQ4PURsV8y4wlv3OgjNTRwkJUA7V2BfK/r4gMDyT/AFLwr7gjgamqDAdCabZfxKC5vBsfEuVani7jcBc9oapm8oExhjqtTSB0+0a+M4M/Fy29v3htp6dQKs4cLZBDAjVGJpMLchAVGnAGWFVUUw8PEJCnpy+j+8R0sM4FIdHmIADBne/MWKwdxqlnqYGtW3WP+Ze2WwWbdQUCuMJ5gAwVKXcTrFQrpCAl2I1gA9rrMoKylFn+Ix1o6moSBQAhXv6HOoYUsziJhzm9RyAt9TM/EJKUyWqCWYQVkV+Ju3KIeWIXpaP6JnDAoVVTITZTvPuP1lnlN4ULHa8weazwcwavO1yhHNhgcy8ElgA1h8epRhX7Z+Hn9wR1ty6D43KSiWXTLiLRY+ksXOyBmSBkuiBxgvp1MCo0pZAlogin3g4cvLqJ6NGUQhof/DPUNyNwcngifZ2iz1H2A8E6S6uWdjW6JTB3LVZ5iGbNrRrmFV1d4tCx8BLsauuxHELtYx8hBuNWXs8oDcvU4SAEuG28eEfFE6Xz5jCwqaxG/fuUF4m3iK7BsiakBG4/3Ja8EqMLV1EJfa+alAAF8PUJAKDX5lVBsUvR8RWLau4obFRbWZZLjNM1iW0dBLbZNDl9xs8RN7j1qbyLQ8yxrR0HjiOrNup0S34+PiYQ0wfSwOZQXijpFS0Fu5St0z4fPmW+B7fsMZHUTge+5aMKh2zCqCVUvszFEW+IaUZNumfmMKAWIlywxVeoQgUqvzmE1BGF5M7ikjeYeT/KlkQ6FMYMseRwYTL9oWIVzy/5L0ZNWAZQAeCBqrXNdxpW660eCOw5ZP1OJg4hcZ2PTErcJZX8TIuax4h8KU5uNdPL5jM7WGWPA0uD/cHORw1CuV/YPZx7i0H0wnJBULURPZ8sRGeIlOAxvUajNyulvqUuM6gSy8CU+469OGcFQLpmP7AJzfNS8Hc4ZHxKs0C21u/cGrHmXM6UEqqr4k3DMY1eVlc0HHhj8pyeeYs/iBWw7fj/ACFr83FCOEaGFYkrXGrsfTCw6jnQCN+dSoPqmv8AfiFSUOTE5COTS91wzNnLa8Y/UQtVSAeglngurg2igsTomDLi05Y1iEzZzNK7bX94ymI1nb6lvGwxu+0uAr5gykksVl8EzUbWvtCYKi7OHuMA1fD+ZYgiJ2SoXCkcsLa6HvmIhXm3PmbQUN9oOc/iBBU1hh+ZeD+khQxbVj2Q4zZ/KIxcQvn/ALhgtBS8rn189wcgLftmaxzWAwfSOr35GJWbw9SwphzX5TI/5niZoZHMUC8q9XBcAXDkye4ByeUC9JajboX3J/EqvuOcl8wLFUbIeS+HMsWrPeH4g2z0VHJbLV+IKPw/UovcukYblgA2yxtkc+8Q1oALBWK7lUn8bKqboA+5ETUoLqXDTNlr+o6VHBdqsn8xm0UraEuBX9UWtgl7HTs8RoxB4gNk5oOC+ZUysRKORpTj3EjTLsFt8RxVc72EXKj07gJdoAADWIAue31i3U2XruW86p9kBQbPURpUllUNVe1RFobKoqu4hKdS3q555mWTVccy6F0nJK0ABl34I/iDlGyKQw7Bklhw0E2HMMpRcoqvdQIaZUbZ2XHUAG6bhtGhauPY0acXCHq73hid8v8AwJWMXLxNuZDfcrSi60RbbgYrmIjXMdxnaXcHD3HAQ7JfR3dP6jDRWsq6fxPycdzjA/J+0xTmgL+JhWp7D5mEvYjUoOur3ZLRDXriNTJKUaTuLIFG2aIgnW0H23DxFVvqmAXXE06jpiMpol+4K9n+RCrFnkZVw0gwwCLfJDLn6Y3DGBeI1eHHmMFFpcSSdmsRE1X0qEZBrPiFzN+X+R8fRXRDkPyS7DNCVyM/LiqJVdJyPuxMgVQl+nQSwk9FuO2vKvMpxfYSnCgjvAAAQMWUmpWVjHMAKmzhgKWX2RplWfmBfXzzBrPJrxKptiiNMF+sf1Kv+h8y1QTpJfv8JaTGoqbrDniIHLl5mAso8oTOMuBdPd6iBx9zL9faF6sFoYxDRaCx3fEK6s8K/hqCLUqsr0o1N2k3Twuj4MwcVsum0ygmzSZuCqtGsMh6hsKrYVOMDgssaf2TYdHgxLwrBT9yqUSk+nEFpzRRPCIJQcR3hjD3EGzWKW5Vb+mSAUb9zwApiVc4t9pVG7nqJKXeBfiEACjpuUFC9mz4hqdAEV6+ddyzC3xcPno0wriu833KrCQ5JjoLW/Er4UZKYMbdsU9XiYCm3jGz/PpSNToHJz1L5+hWVfxRMcPqCFZdPJGr5T/JYqw2Sx22lZoyxwIDJzbyPUAvPsb+6lvVvmg/crHCwDp1LC7y/BKuxsHhlYyvZ74m5gt+hq7+JlIHD1FI0nEV1KMAvuswFsx+UIII70/iWmy0QOfMBNTOrr/ICVxcllQBGkwJvMFGPpQcfzMBdDyRBnnQSwut4rLGArNCPg4/mYp0Aqv2y+ADNm/uyrxvXNipYOK2LfoTe+JdHxAxV4ePU9tepTYwPZOL/wDgxkhgMfZ+pfcrx9HFRVXDfNxElbk69QckqGuF7OIipkXnb+YFpLOEJe0i6Rjhh4YnU/GYqWqbXjAuW5h3Vf4iPsFS7YfHBr8QIF2xYVKBcQhKto1niCnMFPojWLfWpbAhKeSLoKN9nx9GuCiOHGfoeqBS9zWOvUvBgKipHhZ7l3zMK9mbGbQ2D+QhAac6jpLrqUiw5DN+WH0Xou/z9TS8zHKu7uAqVRl1CrM8KfxHVC0xhuCZp+0xLTiI4H2/yBs6dhq/lhJsmL6lYlZ/+HL4oT//2Q=="
+
+   alt="Bart Simpson">
+
+   <div class="profile-caption">Étudiant en informatique • Brazzaville</div>
+
+  </div>
+
+ </div>
+
+</section>
+
+<section id="presentation">
+
+ <div class="container">
+
+  <div class="section-title">
+
+   <h2>À propos de moi</h2>
+
+   <p>Qui suis-je et quelles sont mes ambitions ?</p>
+
+  </div>
+
+  <div class="panel">
+
+   <h3>Ma présentation</h3>
+
+   <p>Je suis André ESSOUEBE, étudiant en informatique à l'ESGAE
+
+   à Brazzaville. Je m'intéresse particulièrement à l'univers
+
+   du numérique et à la conception de solutions informatiques.</p>
+
+   <p>Mon ambition est de développer mes compétences, de réaliser
+
+   des projets concrets et de contribuer à la transformation
+
+   numérique au Congo.</p>
+
+  </div>
+
+ </div>
+
+</section>
+
+<section id="parcours">
+
+ <div class="container">
+
+  <div class="section-title">
+
+   <h2>Mon parcours académique</h2>
+
+   <p>Mes formations et mes diplômes</p>
+
+  </div>
+
+  <div class="panel">
+
+   <div style="overflow-x:auto">
+
+    <table>
+
+     <caption>Formation</caption>
+
+     <thead><tr><th>Années</th><th>Diplômes / Formation</th><th>Établissement</th></tr></thead>
+
+     <tbody>
+
+      <tr><td>2026-2027</td><td>Licence 1 Informatique</td><td>ESGAE, Brazzaville</td></tr>
+
+      <tr><td>2024-2025</td><td>Baccalauréat série G2</td><td>IMMA NGANKOU</td></tr>
+
+      <tr><td>2021-2022</td><td>BEPC</td><td>OLLANDET SAVANE</td></tr>
+
+     </tbody>
+
+    </table>
+
+   </div>
+
+   <p>Mon établissement :
+
+   <a href="https://esgae.org" target="_blank" rel="noopener">Découvrir le site de l'ESGAE ↗</a></p>
+
+  </div>
+
+ </div>
+
+</section>
+
+<section id="competences">
+
+ <div class="container">
+
+  <div class="section-title">
+
+   <h2>Mes compétences</h2>
+
+   <p>Les domaines que je développe progressivement</p>
+
+  </div>
+
+  <div class="skills">
+
+   <div class="skill"><div class="skill-icon">💻</div><strong>Développement web</strong><p>Découverte de HTML, CSS et JavaScript.</p></div>
+
+   <div class="skill"><div class="skill-icon">🧠</div><strong>Logique et analyse</strong><p>Résolution de problèmes et réflexion algorithmique.</p></div>
+
+   <div class="skill"><div class="skill-icon">🌍</div><strong>Anglais</strong><p>Niveau B2 indiqué dans mon parcours.</p></div>
+
+   <div class="skill"><div class="skill-icon">🐧</div><strong>Linux</strong><p>Apprentissage de la ligne de commande.</p></div>
+
+   <div class="skill"><div class="skill-icon">⚙️</div><strong>Création de projets</strong><p>Conception de petites applications et outils numériques.</p></div>
+
+   <div class="skill"><div class="skill-icon">📚</div><strong>Apprentissage continu</strong><p>Curiosité et découverte de nouvelles technologies.</p></div>
+
+  </div>
+
+ </div>
+
+</section>
+
+<section id="apprentissage">
+
+ <div class="container">
+
+  <div class="section-title"><h2>Ce que j'apprends</h2><p>Mes domaines d'apprentissage actuels</p></div>
+
+  <div class="about-grid">
+
+   <div class="panel"><h3>HTML</h3><p>Structurer les pages et organiser le contenu d'un site web.</p></div>
+
+   <div class="panel"><h3>CSS</h3><p>Créer des interfaces modernes, agréables et adaptées aux téléphones.</p></div>
+
+   <div class="panel"><h3>JavaScript</h3><p>Ajouter des interactions et des fonctionnalités aux sites web.</p></div>
+
+   <div class="panel"><h3>Linux</h3><p>Comprendre le système et apprendre à utiliser le terminal.</p></div>
+
+  </div>
+
+ </div>
+
+</section>
+
+<section id="loisirs">
+
+ <div class="container">
+
+  <div class="section-title"><h2>Mes loisirs et centres d'intérêt</h2><p>Ce qui m'inspire au quotidien</p></div>
+
+  <div class="interests">
+
+   <div class="interest"><div class="interest-icon">💡</div><div><h3>Création de projets numériques</h3><p>J'aime imaginer et concevoir des logiciels et applications pratiques pour répondre aux besoins du quotidien.</p></div></div>
+
+   <div class="interest"><div class="interest-icon">🌐</div><div><h3>Veille technologique</h3><p>Je suis l'actualité informatique, l'intelligence artificielle et les innovations numériques en Afrique centrale.</p></div></div>
+
+   <div class="interest"><div class="interest-icon">♟️</div><div><h3>Jeux de logique et stratégie</h3><p>Les échecs et les casse-têtes algorithmiques stimulent mon esprit d'analyse.</p></div></div>
+
+   <div class="interest"><div class="interest-icon">⚽</div><div><h3>Sport et musique</h3><p>Le football entre amis et l'écoute de musique m'aident à garder un bon équilibre.</p></div></div>
+
+  </div>
+
+ </div>
+
+</section>
+
+<section id="objectifs">
+
+ <div class="container">
+
+  <div class="section-title"><h2>Mes objectifs</h2><p>Mes ambitions pour mon avenir professionnel</p></div>
+
+  <div class="goals">
+
+   <div class="goal"><div class="goal-number">1</div><div>Publier mon site personnel en ligne et développer ma présence numérique.</div></div>
+
+   <div class="goal"><div class="goal-number">2</div><div>Réussir mes études et mes projets de formation.</div></div>
+
+   <div class="goal"><div class="goal-number">3</div><div>Effectuer un stage dans une entreprise du secteur numérique.</div></div>
+
+   <div class="goal"><div class="goal-number">4</div><div>Développer des solutions informatiques utiles aux entreprises et aux particuliers.</div></div>
+
+  </div>
+
+ </div>
+
+</section>
+
+<section id="contact">
+
+ <div class="container">
+
+  <div class="section-title"><h2>Me contacter</h2><p>Parlons de vos idées et de vos projets</p></div>
+
+  <div class="contact-grid">
+
+   <div class="panel">
+
+    <h3>Mes coordonnées</h3>
+
+    <div class="contact-item"><strong>📧 Adresse e-mail</strong><a href="mailto:essouebeandre@gmail.com">essouebeandre@gmail.com</a></div>
+
+    <div class="contact-item"><strong>📱 Téléphone</strong><a href="tel:+242060000000">060000000</a></div>
+
+    <div class="contact-item"><strong>📍 Localisation</strong>Brazzaville, République du Congo</div>
+
+    <div class="contact-item"><strong>🎓 Établissement</strong>ESGAE, Brazzaville</div>
+
+   </div>
+
+   <div class="panel">
+
+    <h3>M'envoyer un message</h3>
+
+    <form id="contactForm">
+
+     <label for="nom">Votre nom</label>
+
+     <input type="text" id="nom" required placeholder="Votre nom">
+
+     <label for="email">Votre e-mail</label>
+
+     <input type="email" id="email" required placeholder="exemple@email.com">
+
+     <label for="message">Votre message</label>
+
+     <textarea id="message" rows="5" required placeholder="Écrivez votre message..."></textarea>
+
+     <br><br>
+
+     <button class="btn" type="submit">Envoyer mon message</button>
+
+    </form>
+
+    <p style="font-size:11px;color:var(--muted)">Le bouton prépare un e-mail dans votre application de messagerie.</p>
+
+   </div>
+
+  </div>
+
+ </div>
+
+</section>
+
+</main>
+
+<footer>
+
+ <p>© <span id="year"></span> ESSOUEBE André. Tous droits réservés.</p>
+
+ <p>Site personnel • Brazzaville, République du Congo</p>
+
+ <a href="#accueil">Retour en haut ↑</a>
+
+</footer>
+
+<script>
+
+function toggleMenu() {
+
+ document.getElementById("menu").classList.toggle("open");
+
+}
+
+function closeMenu() {
+
+ document.getElementById("menu").classList.remove("open");
+
+}
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+document.getElementById("contactForm").addEventListener("submit",function(e) {
+
+ e.preventDefault();
+
+ const nom = document.getElementById("nom").value.trim();
+
+ const email = document.getElementById("email").value.trim();
+
+ const message = document.getElementById("message").value.trim();
+
+ if (!nom || !email || !message) {
+
+  alert("Veuillez remplir tous les champs.");
+
+  return;
+
+ }
+
+ const subject = encodeURIComponent("Message depuis mon site personnel");
+
+ const body = encodeURIComponent(
+
+  "Nom : " + nom + "\n" +
+
+  "E-mail : " + email + "\n\n" +
+
+  "Message :\n" + message
+
+ );
+
+ window.location.href =
+
+  "mailto:essouebeandre@gmail.com?subject=" + subject + "&body=" + body;
+
+});
+
+</script>
+
+</body>
+
+</html>
